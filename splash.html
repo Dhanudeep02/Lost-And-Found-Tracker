@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome | Splash Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('background1.jpg') no-repeat center center/cover;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 400px;
+      padding: 2.5rem 2rem;
+      background-color: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      color: #fff;
+      animation: fadeSlideIn 1s ease forwards;
+    }
+    h1 {
+      margin: 0 0 0.5em;
+      font-size: 3rem;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease forwards;
+    }
+    p {
+      margin: 0 0 2em;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.5s;
+    }
+    .buttons button {
+      background-color: #fff;
+      color: #3af905;
+      border: none;
+      border-radius: 6px;
+      padding: 1em 2.5em;
+      margin: 0 0.7em;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(134, 243, 2, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .buttons button:hover {
+      background-color: #e0f7ff;
+      transform: scale(1.1);
+    }
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 450px) {
+      .container {
+        max-width: 90%;
+        padding: 1.8rem 1.2rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+      .buttons button {
+        padding: 0.8em 2em;
+        font-size: 0.9rem;
+        margin: 0 0.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to <br> LOST AND FOUND TRACKER</h1>
+    <p>Join us or log in to continue</p>
+    <div class="buttons">
+      <button onclick="redirectTo('register.php')">Sign Up</button>
+      <button onclick="redirectTo('login.php')">Login</button>
+    </div>
+  </div>
+
+  <script>
+    function redirectTo(page) {
+      window.location.href = page;
+    }
+  </script>
+  <script src="background_changer.js"></script>
+</body>
+</html>
